@@ -1,12 +1,19 @@
 const Listing = require("../models/listings");
+const Review = require("../models/reviews");
 const ExpressError = require("../utils/ExpressError");
-const { cloudinary } = require("../cloudConfig");
+const { cloudinary } = require("../cloudconfig");
 
 // ===================== INDEX =====================
 
 module.exports.index = async (req, res) => {
-    const allListings = await Listing.find({});
-    res.render("listings/index.ejs", { allListings });
+    const query = (req.query.q || "").trim();
+    const filter = query ? { $or: [
+        { title: { $regex: query, $options: "i" } },
+        { location: { $regex: query, $options: "i" } },
+        { country: { $regex: query, $options: "i" } },
+    ] } : {};
+    const allListings = await Listing.find(filter).sort({ _id: -1 });
+    res.render("listings/index.ejs", { allListings, query });
 };
 
 // ===================== NEW =====================
@@ -135,6 +142,7 @@ module.exports.destroyListing = async (req, res) => {
     }
 
     await Listing.findByIdAndDelete(id);
+    await Review.deleteMany({ _id: { $in: listing.reviews } });
 
     req.flash("success", "Listing Deleted Successfully!");
 

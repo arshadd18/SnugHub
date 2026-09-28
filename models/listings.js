@@ -7,7 +7,7 @@ const listingSchema = new Schema({
         required: true,
     },
 
-    description: String,
+    description: { type: String, required: true, trim: true },
 
     image: {
         filename: {
@@ -20,11 +20,11 @@ const listingSchema = new Schema({
         },
     },
 
-    price: Number,
+    price: { type: Number, required: true, min: 0 },
 
-    location: String,
+    location: { type: String, required: true, trim: true },
 
-    country: String,
+    country: { type: String, required: true, trim: true },
 
     reviews: [
         {
@@ -36,6 +36,7 @@ const listingSchema = new Schema({
     owner: {
         type: Schema.Types.ObjectId,
         ref: "User",
+        required: true,
     },
 });
 

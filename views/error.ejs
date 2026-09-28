@@ -1,8 +1,1 @@
-<%layout("/layouts/biolerplate")%>
-
-<div class="alert alert-danger" role="alert">
-  A simple danger alert—check it out!
-
-  <h4 class="alert-heading"><%=message%></h4>
-
-</div>
+<% layout("/layouts/boilerplate") %><section class="empty-state"><span class="eyebrow">Error <%= statusCode %></span><h1><%= message %></h1><p>The page may have moved, or the request needs another try.</p><a class="btn btn-ink" href="/listings">Back to stays</a></section>

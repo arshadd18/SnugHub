@@ -8,8 +8,8 @@ const listingController = require("../controllers/listings");
 const { isLoggedIn, isOwner } = require("../middleware");
 
 const multer = require("multer");
-const { storage } = require("../cloudConfig");
-const upload = multer({ storage });
+const { storage } = require("../cloudconfig");
+const upload = multer({ storage, limits: { fileSize: 5 * 1024 * 1024 } });
 
 const validateListing = (req, res, next) => {
     const { error } = listingSchema.validate(req.body);

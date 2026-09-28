@@ -2,13 +2,13 @@ const Joi = require("joi");
 
 module.exports.listingSchema = Joi.object({
     listing: Joi.object({
-        title: Joi.string().required(),
+        title: Joi.string().trim().min(3).max(100).required(),
 
-        description: Joi.string().required(),
+        description: Joi.string().trim().min(10).max(2000).required(),
 
-        location: Joi.string().required(),
+        location: Joi.string().trim().min(2).max(100).required(),
 
-        country: Joi.string().required(),
+        country: Joi.string().trim().min(2).max(100).required(),
 
         price: Joi.number().required().min(0)
     }).required()
@@ -18,6 +18,7 @@ module.exports.reviewSchema = Joi.object({
     review: Joi.object({
         rating: Joi.number().required().min(1).max(5),
 
-        comment: Joi.string().required()
+        comment: Joi.string().trim().min(3).max(1000).required()
     }).required()
 });
+
